@@ -12,8 +12,8 @@ export async function savePreferences(preferences: IFilters): Promise<void> {
   await axios.put(`${apiUrl}/me/preferences`, { preferences })
 }
 
-export async function markWatched(id: number): Promise<void> {
-  await axios.put(`${apiUrl}/movies/${id}/watched`)
+export async function markWatched(id: number, date?: string): Promise<void> {
+  await axios.put(`${apiUrl}/movies/${id}/watched`, { date })
 }
 
 export async function unmarkWatched(id: number): Promise<void> {

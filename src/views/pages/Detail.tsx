@@ -27,7 +27,7 @@ import { CardSmall } from '../components/CardSmall.js'
 import { CardWide } from '../components/CardWide.js'
 import { DataTable } from '../components/DataTable.js'
 import { EmblaCarousel } from '../components/EmblaCarousel.js'
-import { WatchedButton } from '../components/WatchedButton.js'
+import { WatchedField } from '../components/WatchedField.js'
 
 type IDetailProps = {
   open: boolean
@@ -203,6 +203,7 @@ const Detail = memo(
                     <Chip className="chip" label={language} onClick={() => selectOption('languages', language)}></Chip>
                   </div>
                 )}
+                <WatchedField id={movie.id} />
                 {versions && versions.length > 0 && (
                   <div>
                     <h4>Versions</h4>
@@ -324,7 +325,6 @@ const Detail = memo(
             </Accordion>
           </DialogContent>
           <DialogActions>
-            <WatchedButton id={movie.id} />
             <Button onClick={handleClose}>Close</Button>
           </DialogActions>
         </>
