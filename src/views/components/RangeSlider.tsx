@@ -1,6 +1,6 @@
 import { Cancel } from '@mui/icons-material'
 import { Box, IconButton, Input, Slider, Typography } from '@mui/material'
-import { ChangeEvent, Dispatch, SetStateAction, memo, useCallback, useState } from 'react'
+import { ChangeEvent, Dispatch, ReactNode, SetStateAction, memo, useCallback, useState } from 'react'
 import { IFilters } from '../../types.js'
 
 interface IRangeSliderProps {
@@ -14,6 +14,7 @@ interface IRangeSliderProps {
   convertLabel?: boolean
   convertLabelFn?: (value: number) => string | number
   filterValues: number[]
+  action?: ReactNode
 }
 
 const RangeSlider = memo(
@@ -28,6 +29,7 @@ const RangeSlider = memo(
     convertLabel = false,
     convertLabelFn = (value: number) => value,
     filterValues,
+    action,
   }: IRangeSliderProps): JSX.Element => {
     const [values, setValues] = useState<number[]>(filterValues)
 
@@ -66,6 +68,7 @@ const RangeSlider = memo(
       <div className="range-slider">
         <Typography id="input-slider" gutterBottom>
           {label}
+          {action}
           <IconButton onClick={onClear} size="small" sx={{ marginLeft: '4px' }} aria-label="delete">
             <Cancel fontSize="small" />
           </IconButton>

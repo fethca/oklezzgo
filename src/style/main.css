@@ -65,10 +65,9 @@ svg .cls-4 {
   margin: 30px;
 }
 
-.source-filter {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.source-logo {
+  width: 20px;
+  height: 20px;
 }
 
 .range-slider {

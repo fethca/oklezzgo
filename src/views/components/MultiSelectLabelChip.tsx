@@ -1,7 +1,17 @@
 import { Cancel } from '@mui/icons-material'
-import { Box, Chip, FormControl, InputLabel, MenuItem, OutlinedInput, Select, SelectChangeEvent } from '@mui/material'
+import {
+  Box,
+  Chip,
+  FormControl,
+  InputAdornment,
+  InputLabel,
+  MenuItem,
+  OutlinedInput,
+  Select,
+  SelectChangeEvent,
+} from '@mui/material'
 import { Theme, useTheme } from '@mui/material/styles'
-import { Dispatch, memo, useCallback } from 'react'
+import { Dispatch, ReactNode, memo, useCallback } from 'react'
 import { IFilters } from '../../types.js'
 
 const ITEM_HEIGHT = 48
@@ -22,6 +32,7 @@ type IMultiSelectProps = {
   filters: IFilters
   setFilters: Dispatch<React.SetStateAction<IFilters>>
   values: string[]
+  action?: ReactNode
 }
 
 function getStyles(id: number, items: readonly { label: string; id: number }[], theme: Theme) {
@@ -32,7 +43,7 @@ function getStyles(id: number, items: readonly { label: string; id: number }[], 
   }
 }
 
-const MultiSelectLabelsChip = memo(({ label, name, data, filters, setFilters, values }: IMultiSelectProps) => {
+const MultiSelectLabelsChip = memo(({ label, name, data, filters, setFilters, values, action }: IMultiSelectProps) => {
   const theme = useTheme()
 
   const handleChange = useCallback(
@@ -63,7 +74,13 @@ const MultiSelectLabelsChip = memo(({ label, name, data, filters, setFilters, va
           value={values}
           autoWidth
           onChange={handleChange}
-          input={<OutlinedInput id={`select-multiple-chip-${name}`} label={label} />}
+          input={
+            <OutlinedInput
+              id={`select-multiple-chip-${name}`}
+              label={label}
+              startAdornment={action && <InputAdornment position="start">{action}</InputAdornment>}
+            />
+          }
           renderValue={(selected) => (
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
               {selected.map((value) => (
