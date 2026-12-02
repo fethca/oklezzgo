@@ -1,6 +1,11 @@
-import { ToggleButton, ToggleButtonGroup } from '@mui/material'
-import { MouseEvent, memo } from 'react'
+import { IconButton, Tooltip } from '@mui/material'
+import { memo } from 'react'
 import { ISource } from '../../types.js'
+
+const sources: Record<ISource, { label: string; next: ISource }> = {
+  senscritique: { label: 'Senscritique', next: 'tmdb' },
+  tmdb: { label: 'TMDB', next: 'senscritique' },
+}
 
 type ISourceToggleProps = {
   value: ISource
@@ -8,15 +13,22 @@ type ISourceToggleProps = {
 }
 
 const SourceToggle = memo(({ value, onChange }: ISourceToggleProps) => {
-  const handleChange = (_event: MouseEvent<HTMLElement>, source: ISource | null) => {
-    if (source) onChange(source)
-  }
+  const { label, next } = sources[value]
 
   return (
-    <ToggleButtonGroup size="small" color="primary" exclusive value={value} onChange={handleChange}>
-      <ToggleButton value="senscritique">SC</ToggleButton>
-      <ToggleButton value="tmdb">TMDB</ToggleButton>
-    </ToggleButtonGroup>
+    <Tooltip title={`Source : ${label} (passer à ${sources[next].label})`}>
+      <IconButton
+        size="small"
+        aria-label={`Source ${label}`}
+        onMouseDown={(event) => event.stopPropagation()}
+        onClick={(event) => {
+          event.stopPropagation()
+          onChange(next)
+        }}
+      >
+        <img className="source-logo" src={`/assets/${value}.svg`} alt={label} />
+      </IconButton>
+    </Tooltip>
   )
 })
 

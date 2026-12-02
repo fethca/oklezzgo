@@ -230,19 +230,17 @@ const Filters = memo(({ filters, setFilters, moviesSelected, setMoviesSelected }
       </AccordionSummary>
       <AccordionDetails className="accordion">
         <div className="filters">
-          <div className="source-filter">
-            <SourceToggle value={filters.ratingSource} onChange={changeRatingSource} />
-            <RangeSlider
-              label="Note"
-              name="rating"
-              min={0}
-              max={10}
-              step={0.1}
-              filters={filters}
-              setFilters={setFilters}
-              filterValues={filters.rating}
-            ></RangeSlider>
-          </div>
+          <RangeSlider
+            label="Note"
+            name="rating"
+            min={0}
+            max={10}
+            step={0.1}
+            filters={filters}
+            setFilters={setFilters}
+            filterValues={filters.rating}
+            action={<SourceToggle value={filters.ratingSource} onChange={changeRatingSource} />}
+          ></RangeSlider>
           <RangeSlider
             label="Année"
             name="dateRelease"
@@ -299,17 +297,15 @@ const Filters = memo(({ filters, setFilters, moviesSelected, setMoviesSelected }
             label="Langues"
             values={filters.languages}
           ></MultiSelectLabelsChip>
-          <div className="source-filter">
-            <SourceToggle value={filters.genresSource} onChange={changeGenresSource} />
-            <MultiSelectLabelsChip
-              name="genres"
-              filters={filters}
-              data={genres.data?.map((genre, index) => ({ label: genre, id: index })) || []}
-              setFilters={setFilters}
-              label="Genres"
-              values={filters.genres}
-            ></MultiSelectLabelsChip>
-          </div>
+          <MultiSelectLabelsChip
+            name="genres"
+            filters={filters}
+            data={genres.data?.map((genre, index) => ({ label: genre, id: index })) || []}
+            setFilters={setFilters}
+            label="Genres"
+            values={filters.genres}
+            action={<SourceToggle value={filters.genresSource} onChange={changeGenresSource} />}
+          ></MultiSelectLabelsChip>
           <BasicSelect
             label="Tri"
             name="sortValue"
