@@ -25,7 +25,7 @@ export default defineConfig(async () => ({
   server: {
     port: 1420,
     proxy: {
-      '/api': { target: 'http://localhost:3000', headers: { 'X-Forwarded-User': process.env.USER || 'dev' } },
+      '/api': { target: 'http://localhost:3000', headers: { 'Remote-User': process.env.USER || 'dev' } },
     },
   },
 }))
