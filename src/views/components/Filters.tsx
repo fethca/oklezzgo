@@ -349,9 +349,12 @@ const Filters = memo(({ filters, setFilters, moviesSelected, setMoviesSelected }
             value={filters.hideWatchedWithin}
             items={[
               { label: 'Afficher', value: '0' },
-              { label: 'Masquer 1 mois', value: '30' },
-              { label: 'Masquer 6 mois', value: '180' },
               { label: 'Masquer 1 an', value: '365' },
+              { label: 'Masquer 2 ans', value: '730' },
+              { label: 'Masquer 3 ans', value: '1095' },
+              { label: 'Masquer 4 ans', value: '1460' },
+              { label: 'Masquer 5 ans', value: '1825' },
+              { label: 'Masquer 10 ans', value: '3650' },
               { label: 'Masquer tous', value: '36500' },
             ]}
             filters={filters}
