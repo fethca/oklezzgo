@@ -12,9 +12,8 @@ const NavBar = memo((): JSX.Element => {
           <Logo style={{ width: '100px', fill: 'turquoise', marginRight: '20px' }} />
           <div>
             <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-              {session.app}
+              {session.name}
             </Typography>
-            {/* <Button color="inherit">Login</Button> */}
           </div>
         </Toolbar>
       </AppBar>

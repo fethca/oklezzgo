@@ -27,6 +27,7 @@ export const filterSchema = z.object({
   genres: z.array(z.string()),
   languages: z.array(z.string()),
   genresSource: sourceSchema,
+  hideWatchedWithin: z.string(),
   image: z.string(),
   popularity: z.array(z.number()),
   rating: z.array(z.number()),

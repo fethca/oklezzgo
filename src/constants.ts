@@ -25,6 +25,7 @@ export const defaultImage = 'tmdb'
 export const defaultSource: ISource = 'senscritique'
 export const defaultReleased = true
 export const defaultUnfound = false
+export const defaultHideWatchedWithin = '0'
 
 export const ratingFields: Record<ISource, string> = {
   senscritique: 'senscritique.rating',
@@ -44,6 +45,7 @@ export const defaultFilters: IFilters = {
   duration: defaultDuration,
   genres: defaultGenres,
   genresSource: defaultSource,
+  hideWatchedWithin: defaultHideWatchedWithin,
   image: defaultImage,
   popularity: defaultPopularity,
   rating: defaultRating,

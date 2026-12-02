@@ -4,7 +4,7 @@ import { IFilters } from '../../types.js'
 
 interface ISelectProps {
   label: string
-  name: 'sortValue' | 'sortOrder' | 'image'
+  name: 'sortValue' | 'sortOrder' | 'image' | 'hideWatchedWithin'
   items: { value: string; label: string }[]
   filters: IFilters
   setFilters: Dispatch<SetStateAction<IFilters>>
