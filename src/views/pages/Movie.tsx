@@ -1,7 +1,8 @@
 import { IMovie } from '@fethcat/shared/types'
-import { AddCircle, ArrowRight } from '@mui/icons-material'
+import { AddCircle, ArrowRight, Visibility } from '@mui/icons-material'
 import { IconProps } from '@mui/material'
 import { ReactElement, memo, useMemo } from 'react'
+import { useSession } from '../../contexts/SessionContext.js'
 import { formatPosterSC } from '../../utils.js'
 import { CardFooter } from '../components/CardFooter.js'
 import { CardSmall } from '../components/CardSmall.js'
@@ -30,6 +31,7 @@ type IMovieProps = {
 }
 
 const Movie = memo(({ movie, image, openDialog, select, SecondIcon }: IMovieProps): JSX.Element => {
+  const { watched } = useSession()
   const cover = useMemo(() => {
     return getImage(movie, image)
   }, [movie, image])
@@ -38,6 +40,7 @@ const Movie = memo(({ movie, image, openDialog, select, SecondIcon }: IMovieProp
     <>
       <CardSmall
         key={movie.id}
+        Bookmark={watched[movie.id] ? <Visibility titleAccess="Vu" /> : undefined}
         cover={cover}
         label={movie.senscritique.title}
         subLabel={movie.senscritique.dateRelease?.slice(0, 4)}

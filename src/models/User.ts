@@ -1,3 +1,7 @@
+import { IFilters } from '../types.js'
+
 export interface IUser {
-  app: string
+  name: string
+  preferences: Partial<IFilters>
+  watched: Record<string, string>
 }

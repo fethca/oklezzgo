@@ -24,6 +24,8 @@ export default defineConfig(async () => ({
   plugins: [react(), injectPackageVersion()],
   server: {
     port: 1420,
-    proxy: { '/api': 'http://localhost:3000' },
+    proxy: {
+      '/api': { target: 'http://localhost:3000', headers: { 'X-Forwarded-User': process.env.USER || 'dev' } },
+    },
   },
 }))

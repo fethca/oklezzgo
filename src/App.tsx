@@ -5,7 +5,6 @@ import './style/main.css'
 import { Footer } from './views/components/Footer.js'
 import { NavBar } from './views/components/NavBar.js'
 import { Catalog } from './views/pages/Catalog.js'
-import { Login } from './views/pages/Login.js'
 
 export function App() {
   return (
@@ -13,8 +12,7 @@ export function App() {
       <SnackBarProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route element={<PrivateRoute />}>
+            <Route element={<Layout />}>
               <Route path="/" element={<Catalog />} />
             </Route>
           </Routes>
@@ -24,10 +22,7 @@ export function App() {
   )
 }
 
-function PrivateRoute() {
-  // const session = useContext(SessionContext)
-  // if (!session) return <Navigate to="/login" />
-  // if (!session.brands.length) return <AuthError />
+function Layout() {
   return (
     <>
       <NavBar />

@@ -27,6 +27,7 @@ import { CardSmall } from '../components/CardSmall.js'
 import { CardWide } from '../components/CardWide.js'
 import { DataTable } from '../components/DataTable.js'
 import { EmblaCarousel } from '../components/EmblaCarousel.js'
+import { WatchedButton } from '../components/WatchedButton.js'
 
 type IDetailProps = {
   open: boolean
@@ -323,6 +324,7 @@ const Detail = memo(
             </Accordion>
           </DialogContent>
           <DialogActions>
+            <WatchedButton id={movie.id} />
             <Button onClick={handleClose}>Close</Button>
           </DialogActions>
         </>

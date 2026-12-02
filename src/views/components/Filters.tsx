@@ -343,6 +343,20 @@ const Filters = memo(({ filters, setFilters, moviesSelected, setMoviesSelected }
             filters={filters}
             setFilters={setFilters}
           ></BasicSelect>
+          <BasicSelect
+            label="Déjà vus"
+            name="hideWatchedWithin"
+            value={filters.hideWatchedWithin}
+            items={[
+              { label: 'Afficher', value: '0' },
+              { label: 'Masquer 1 mois', value: '30' },
+              { label: 'Masquer 6 mois', value: '180' },
+              { label: 'Masquer 1 an', value: '365' },
+              { label: 'Masquer tous', value: '36500' },
+            ]}
+            filters={filters}
+            setFilters={setFilters}
+          ></BasicSelect>
           <FormGroup>
             <FormControlLabel
               control={<Switch id="switch-released" checked={filters.released} onChange={toggleReleased} />}

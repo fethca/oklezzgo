@@ -4,7 +4,6 @@ import { PropsWithChildren, createContext, useContext } from 'react'
 import { staleTime } from '../constants.js'
 import { IUser } from '../models/User.js'
 import { getSession } from '../services/session.js'
-import { Login } from '../views/pages/Login.js'
 
 export const SessionContext = createContext<IUser | null>(null)
 
@@ -26,7 +25,7 @@ export function SessionProvider({ children }: PropsWithChildren): JSX.Element {
       </Container>
     )
 
-  if (!session || error) return <Login />
+  if (error) return <Container style={{ marginTop: '20vh', textAlign: 'center' }}>{error.message}</Container>
 
   return <SessionContext.Provider value={session}>{children}</SessionContext.Provider>
 }
