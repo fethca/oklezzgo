@@ -17,13 +17,7 @@ const WatchersSelect = memo(({ filters, setFilters }: IWatchersSelectProps): JSX
     setFilters({ ...filters, watchedBy: typeof value === 'string' ? value.split(',') : value })
   }
 
-  const names = (ids: string[]) =>
-    ids.length
-      ? watchers
-          .filter(({ id }) => ids.includes(id))
-          .map(({ name }) => name)
-          .join(', ')
-      : 'Tous'
+  const names = (selected: string[]) => (selected.length ? selected.join(', ') : 'Tous')
 
   return (
     <div className="filter">
@@ -38,9 +32,9 @@ const WatchersSelect = memo(({ filters, setFilters }: IWatchersSelectProps): JSX
           renderValue={names}
           inputProps={{ id: 'select-watchedBy' }}
         >
-          {watchers.map(({ id, name, source }) => (
-            <MenuItem key={id} value={id}>
-              {source === 'senscritique' ? `${name} (SensCritique)` : name}
+          {watchers.map((name) => (
+            <MenuItem key={name} value={name}>
+              {name}
             </MenuItem>
           ))}
         </Select>

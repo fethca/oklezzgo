@@ -41,8 +41,9 @@ export function Profile(): JSX.Element {
           Comptes SensCritique
         </Typography>
         <Typography variant="body2" color="text.secondary">
-          Les films vus sur ces comptes publics comptent comme déjà vus, à la date de leur note, sinon à leur date de
-          sortie. Ajoutez le pseudo qui apparaît dans l&apos;adresse du profil : senscritique.com/<b>pseudo</b>.
+          Les films vus sur ces comptes publics comptent comme vus par vous, à la date de leur note, sinon à leur date
+          de sortie. Une date saisie dans Oklezzgo reste prioritaire. Ajoutez le pseudo qui apparaît dans l&apos;adresse
+          du profil : senscritique.com/<b>pseudo</b>.
         </Typography>
         <div className="profile__senscritique">
           <Autocomplete

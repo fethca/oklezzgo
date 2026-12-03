@@ -6,9 +6,3 @@ export interface IUser {
   watched: Record<string, string>
   senscritique?: string[]
 }
-
-export interface IWatcher {
-  id: string
-  name: string
-  source: 'user' | 'senscritique'
-}
