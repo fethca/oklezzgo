@@ -5,6 +5,7 @@ import './style/main.css'
 import { Footer } from './views/components/Footer.js'
 import { NavBar } from './views/components/NavBar.js'
 import { Catalog } from './views/pages/Catalog.js'
+import { Profile } from './views/pages/Profile.js'
 
 export function App() {
   return (
@@ -14,6 +15,7 @@ export function App() {
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<Catalog />} />
+              <Route path="/profil" element={<Profile />} />
             </Route>
           </Routes>
         </BrowserRouter>

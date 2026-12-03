@@ -404,6 +404,13 @@ svg .cls-4 {
   flex-shrink: 0;
 }
 
+.profile__senscritique {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
 .watched__fields {
   display: flex;
   align-items: center;

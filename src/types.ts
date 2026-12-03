@@ -36,6 +36,7 @@ export const filterSchema = z.object({
   sortOrder: z.string(),
   sortValue: z.string(),
   unfound: z.boolean(),
+  watchedBy: z.array(z.string()),
 })
 
 export type IFilters = z.infer<typeof filterSchema>

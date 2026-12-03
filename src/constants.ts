@@ -26,6 +26,7 @@ export const defaultSource: ISource = 'senscritique'
 export const defaultReleased = true
 export const defaultUnfound = false
 export const defaultHideWatchedWithin = '0'
+export const defaultWatchedBy = []
 
 export const ratingFields: Record<ISource, string> = {
   senscritique: 'senscritique.rating',
@@ -54,6 +55,7 @@ export const defaultFilters: IFilters = {
   sortOrder: defaultSortOrder,
   sortValue: defaultSortValue,
   unfound: defaultUnfound,
+  watchedBy: defaultWatchedBy,
 }
 
 export const dummyMovie: Omit<IMovie, 'opsDatas'> = {
