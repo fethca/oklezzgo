@@ -1,8 +1,10 @@
-import { FormControl, InputLabel, MenuItem, Select, SelectChangeEvent } from '@mui/material'
+import { FormControl, InputLabel, ListItemText, MenuItem, Select, SelectChangeEvent } from '@mui/material'
 import { useQuery } from '@tanstack/react-query'
 import { Dispatch, SetStateAction, memo } from 'react'
 import { getWatchers } from '../../services/session.js'
 import { IFilters } from '../../types.js'
+
+const scPrefix = 'sc:'
 
 type WatchersSelectProps = {
   filters: IFilters
@@ -17,7 +19,24 @@ const WatchersSelect = memo(({ filters, setFilters }: WatchersSelectProps): JSX.
     setFilters({ ...filters, watchedBy: typeof value === 'string' ? value.split(',') : value })
   }
 
-  const names = (selected: string[]) => (selected.length ? selected.join(', ') : 'Tous')
+  const label = (watcher: string) => watcher.replace(scPrefix, '')
+  const names = (selected: string[]) => (selected.length ? selected.map(label).join(', ') : 'Tous')
+
+  const accountOption = (account: string) => {
+    const value = `${scPrefix}${account}`
+    return (
+      <MenuItem key={value} value={value} sx={{ pl: 4 }}>
+        <ListItemText primary={account} secondary="SensCritique" />
+      </MenuItem>
+    )
+  }
+
+  const options = watchers.flatMap(({ name, accounts }) => [
+    <MenuItem key={name} value={name}>
+      {name}
+    </MenuItem>,
+    ...accounts.map(accountOption),
+  ])
 
   return (
     <div className="filter">
@@ -32,11 +51,7 @@ const WatchersSelect = memo(({ filters, setFilters }: WatchersSelectProps): JSX.
           renderValue={names}
           inputProps={{ id: 'select-watchedBy' }}
         >
-          {watchers.map((name) => (
-            <MenuItem key={name} value={name}>
-              {name}
-            </MenuItem>
-          ))}
+          {options}
         </Select>
       </FormControl>
     </div>
