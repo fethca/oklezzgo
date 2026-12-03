@@ -27,7 +27,7 @@ import { CardSmall } from '../components/CardSmall.js'
 import { CardWide } from '../components/CardWide.js'
 import { DataTable } from '../components/DataTable.js'
 import { EmblaCarousel } from '../components/EmblaCarousel.js'
-import { WatchedButton } from '../components/WatchedButton.js'
+import { WatchedField } from '../components/WatchedField.js'
 
 type IDetailProps = {
   open: boolean
@@ -163,59 +163,68 @@ const Detail = memo(
                 <img src={formatPosterSC(movie.senscritique.pictures.posters[0]) || 'posterholder.png'}></img>
               </div>
               <div className="detail__infos-text">
-                <div>
-                  <div>{movie.senscritique.synopsis}</div>
-                  <h4>Réalisateurs</h4>
-                  {movie.senscritique.directors.map(({ id, name }) => (
-                    <Chip
-                      key={id}
-                      className="chip"
-                      label={name}
-                      onClick={() => selectOption('directors', { id, name })}
-                    ></Chip>
-                  ))}
-                </div>
-                <div>
-                  <h4>Genres</h4>
-                  {movie.senscritique.genresInfos.map((genre) => (
-                    <Chip
-                      key={genre}
-                      className="chip"
-                      label={genre}
-                      onClick={() => selectOption('genres', genre)}
-                    ></Chip>
-                  ))}
-                </div>
-                <div>
-                  <h4>Pays</h4>
-                  {movie.senscritique.countries.map((country) => (
-                    <Chip
-                      key={country}
-                      className="chip"
-                      label={country}
-                      onClick={() => selectOption('countries', country)}
-                    ></Chip>
-                  ))}
-                </div>
-                {language && (
+                <div>{movie.senscritique.synopsis}</div>
+                <div className="detail__infos-columns">
                   <div>
-                    <h4>Langue</h4>
-                    <Chip className="chip" label={language} onClick={() => selectOption('languages', language)}></Chip>
+                    <div>
+                      <h4>Réalisateurs</h4>
+                      {movie.senscritique.directors.map(({ id, name }) => (
+                        <Chip
+                          key={id}
+                          className="chip"
+                          label={name}
+                          onClick={() => selectOption('directors', { id, name })}
+                        ></Chip>
+                      ))}
+                    </div>
+                    <div>
+                      <h4>Genres</h4>
+                      {movie.senscritique.genresInfos.map((genre) => (
+                        <Chip
+                          key={genre}
+                          className="chip"
+                          label={genre}
+                          onClick={() => selectOption('genres', genre)}
+                        ></Chip>
+                      ))}
+                    </div>
+                    <div>
+                      <h4>Pays</h4>
+                      {movie.senscritique.countries.map((country) => (
+                        <Chip
+                          key={country}
+                          className="chip"
+                          label={country}
+                          onClick={() => selectOption('countries', country)}
+                        ></Chip>
+                      ))}
+                    </div>
+                    {language && (
+                      <div>
+                        <h4>Langue</h4>
+                        <Chip
+                          className="chip"
+                          label={language}
+                          onClick={() => selectOption('languages', language)}
+                        ></Chip>
+                      </div>
+                    )}
+                    {versions && versions.length > 0 && (
+                      <div>
+                        <h4>Versions</h4>
+                        {versions.map((version) => (
+                          <Chip
+                            key={version.id}
+                            className="chip"
+                            label={version.senscritique.title}
+                            onClick={() => openMovie(version)}
+                          ></Chip>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                )}
-                {versions && versions.length > 0 && (
-                  <div>
-                    <h4>Versions</h4>
-                    {versions.map((version) => (
-                      <Chip
-                        key={version.id}
-                        className="chip"
-                        label={version.senscritique.title}
-                        onClick={() => openMovie(version)}
-                      ></Chip>
-                    ))}
-                  </div>
-                )}
+                  <WatchedField key={movie.id} id={movie.id} />
+                </div>
                 <div className="divers">
                   <span>
                     {movie.senscritique.duration ? convertToHours(movie.senscritique.duration, ' h ', ' min') : ''}
@@ -324,7 +333,6 @@ const Detail = memo(
             </Accordion>
           </DialogContent>
           <DialogActions>
-            <WatchedButton id={movie.id} />
             <Button onClick={handleClose}>Close</Button>
           </DialogActions>
         </>
