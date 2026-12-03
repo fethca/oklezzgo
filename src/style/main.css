@@ -295,7 +295,13 @@ svg .cls-4 {
 }
 
 .detail__infos-text {
-  width: fit-content;
+  flex: 1;
+}
+
+.detail__infos-columns {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
 }
 
 .detail__infos-text .chip {
@@ -395,6 +401,10 @@ svg .cls-4 {
 }
 
 .watched {
+  flex-shrink: 0;
+}
+
+.watched__fields {
   display: flex;
   align-items: center;
   gap: 8px;

@@ -2,13 +2,14 @@ import { Clear } from '@mui/icons-material'
 import { Button, IconButton, TextField } from '@mui/material'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import dayjs from 'dayjs'
-import { ChangeEvent, memo } from 'react'
+import { KeyboardEvent, memo, useState } from 'react'
 import { useSession } from '../../contexts/SessionContext.js'
 import { markWatched, unmarkWatched } from '../../services/session.js'
 
 const WatchedField = memo(({ id }: { id: number }): JSX.Element => {
   const { watched } = useSession()
-  const watchedAt = watched[id]
+  const saved = watched[id] ? dayjs(watched[id]).format('YYYY-MM-DD') : ''
+  const [draft, setDraft] = useState<string>()
   const queryClient = useQueryClient()
 
   const { mutate, isPending } = useMutation({
@@ -17,26 +18,33 @@ const WatchedField = memo(({ id }: { id: number }): JSX.Element => {
       void queryClient.invalidateQueries({ queryKey: ['session'] })
       void queryClient.invalidateQueries({ queryKey: ['movies'] })
     },
+    onSettled: () => setDraft(undefined),
   })
 
-  const changeDate = (event: ChangeEvent<HTMLInputElement>) => {
-    const { value } = event.target
-    if (!value) mutate(null)
-    else if (dayjs(value).year() >= 1900) mutate(value)
+  const save = () => {
+    if (draft === undefined) return
+    if (draft !== saved && dayjs(draft).year() >= 1900) mutate(draft)
+    else setDraft(undefined)
+  }
+
+  const saveOnEnter = (event: KeyboardEvent) => {
+    if (event.key === 'Enter') save()
   }
 
   return (
-    <div>
+    <div className="watched">
       <h4>Vu</h4>
-      <div className="watched">
+      <div className="watched__fields">
         <TextField
           type="date"
           size="small"
-          value={watchedAt ? dayjs(watchedAt).format('YYYY-MM-DD') : ''}
-          onChange={changeDate}
+          value={draft ?? saved}
+          onChange={(event) => setDraft(event.target.value)}
+          onBlur={save}
+          onKeyDown={saveOnEnter}
           disabled={isPending}
         />
-        {watchedAt ? (
+        {saved ? (
           <IconButton onClick={() => mutate(null)} disabled={isPending} title="Retirer des films vus">
             <Clear />
           </IconButton>
