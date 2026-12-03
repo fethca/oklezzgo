@@ -9,6 +9,7 @@ import { saveSensCritique } from '../../services/session.js'
 export function Profile(): JSX.Element {
   const { senscritique = [] } = useSession()
   const [usernames, setUsernames] = useState(senscritique)
+  const unchanged = usernames.join() === senscritique.join()
   const queryClient = useQueryClient()
   const { showSnackBar } = useSnackBar()
 
@@ -34,7 +35,6 @@ export function Profile(): JSX.Element {
         <Autocomplete
           multiple
           freeSolo
-          autoSelect
           options={[]}
           value={usernames}
           onChange={(_event, values) => setUsernames(values.map((value) => value.trim()).filter(Boolean))}
@@ -44,11 +44,11 @@ export function Profile(): JSX.Element {
               return <Chip key={key} label={value} {...props} />
             })
           }
-          renderInput={(params) => <TextField {...params} label="Pseudos" placeholder="Ajouter puis Entrée" />}
+          renderInput={(params) => <TextField {...params} label="Pseudos" placeholder="Pseudo puis Entrée" />}
           disabled={isPending}
           sx={{ flex: 1 }}
         />
-        <Button variant="contained" onClick={() => mutate()} disabled={isPending}>
+        <Button variant="contained" onClick={() => mutate()} disabled={isPending || unchanged}>
           {isPending ? 'Import…' : 'Enregistrer'}
         </Button>
       </div>
