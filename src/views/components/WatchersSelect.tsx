@@ -4,12 +4,12 @@ import { Dispatch, SetStateAction, memo } from 'react'
 import { getWatchers } from '../../services/session.js'
 import { IFilters } from '../../types.js'
 
-type IWatchersSelectProps = {
+type WatchersSelectProps = {
   filters: IFilters
   setFilters: Dispatch<SetStateAction<IFilters>>
 }
 
-const WatchersSelect = memo(({ filters, setFilters }: IWatchersSelectProps): JSX.Element => {
+const WatchersSelect = memo(({ filters, setFilters }: WatchersSelectProps): JSX.Element => {
   const { data: watchers = [] } = useQuery({ queryKey: ['watchers'], queryFn: getWatchers })
 
   const handleChange = (event: SelectChangeEvent<string[]>) => {
