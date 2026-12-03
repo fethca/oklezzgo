@@ -7,7 +7,7 @@ import { useSnackBar } from '../../contexts/SnackbarContext.js'
 import { saveSensCritique } from '../../services/session.js'
 
 export function Profile(): JSX.Element {
-  const { senscritique } = useSession()
+  const { senscritique = [] } = useSession()
   const [usernames, setUsernames] = useState(senscritique)
   const queryClient = useQueryClient()
   const { showSnackBar } = useSnackBar()
@@ -34,6 +34,7 @@ export function Profile(): JSX.Element {
         <Autocomplete
           multiple
           freeSolo
+          autoSelect
           options={[]}
           value={usernames}
           onChange={(_event, values) => setUsernames(values.map((value) => value.trim()).filter(Boolean))}
