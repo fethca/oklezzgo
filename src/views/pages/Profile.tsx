@@ -50,7 +50,9 @@ export function Profile(): JSX.Element {
             freeSolo
             options={[]}
             value={usernames}
-            onChange={(_event, values) => setUsernames(values.map((value) => value.trim()).filter(Boolean))}
+            onChange={(_event, values) =>
+              setUsernames([...new Set(values.map((value) => value.trim()).filter(Boolean))])
+            }
             renderTags={(values, getTagProps) =>
               values.map((value, index) => {
                 const { key, ...props } = getTagProps({ index })
