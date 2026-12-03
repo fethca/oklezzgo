@@ -4,4 +4,5 @@ export interface IUser {
   name: string
   preferences: Partial<IFilters>
   watched: Record<string, string>
+  senscritique?: string[]
 }

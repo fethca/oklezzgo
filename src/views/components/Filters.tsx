@@ -32,6 +32,7 @@ import { BasicSelect } from './BasicSelect.js'
 import { MultiSelectLabelsChip } from './MultiSelectLabelChip.js'
 import { RangeSlider } from './RangeSlider.js'
 import { SourceToggle } from './SourceToggle.js'
+import { WatchersSelect } from './WatchersSelect.js'
 
 type IFiltersProps = {
   filters: IFilters
@@ -355,11 +356,12 @@ const Filters = memo(({ filters, setFilters, moviesSelected, setMoviesSelected }
               { label: 'Masquer 4 ans', value: '1460' },
               { label: 'Masquer 5 ans', value: '1825' },
               { label: 'Masquer 10 ans', value: '3650' },
-              { label: 'Masquer tous', value: '36500' },
+              { label: 'Masquer tous', value: 'all' },
             ]}
             filters={filters}
             setFilters={setFilters}
           ></BasicSelect>
+          <WatchersSelect filters={filters} setFilters={setFilters} />
           <FormGroup>
             <FormControlLabel
               control={<Switch id="switch-released" checked={filters.released} onChange={toggleReleased} />}
