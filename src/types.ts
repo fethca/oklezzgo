@@ -16,6 +16,9 @@ export const isFilterOptions = (value: unknown): value is IFilterOption[] => {
 export const sourceSchema = z.enum(['senscritique', 'tmdb'])
 export type ISource = z.infer<typeof sourceSchema>
 
+export const ratingSourceSchema = z.enum(['senscritique', 'tmdb', 'letterboxd'])
+export type IRatingSource = z.infer<typeof ratingSourceSchema>
+
 export const filterSchema = z.object({
   categories: z.array(z.string()),
   countries: z.array(z.string()),
@@ -31,7 +34,7 @@ export const filterSchema = z.object({
   image: z.string(),
   popularity: z.array(z.number()),
   rating: z.array(z.number()),
-  ratingSource: sourceSchema,
+  ratingSource: ratingSourceSchema,
   released: z.boolean(),
   sortOrder: z.string(),
   sortValue: z.string(),

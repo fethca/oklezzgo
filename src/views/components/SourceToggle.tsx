@@ -1,22 +1,25 @@
 import { IconButton, Tooltip } from '@mui/material'
 import { memo } from 'react'
-import { ISource } from '../../types.js'
+import { IRatingSource } from '../../types.js'
 
-const sources: Record<ISource, { label: string; next: ISource }> = {
-  senscritique: { label: 'Senscritique', next: 'tmdb' },
-  tmdb: { label: 'TMDB', next: 'senscritique' },
+const labels: Record<IRatingSource, string> = {
+  senscritique: 'Senscritique',
+  tmdb: 'TMDB',
+  letterboxd: 'Letterboxd',
 }
 
-type ISourceToggleProps = {
-  value: ISource
-  onChange: (source: ISource) => void
+type ISourceToggleProps<T extends IRatingSource> = {
+  value: T
+  sources: readonly T[]
+  onChange: (source: T) => void
 }
 
-const SourceToggle = memo(({ value, onChange }: ISourceToggleProps) => {
-  const { label, next } = sources[value]
+function Toggle<T extends IRatingSource>({ value, sources, onChange }: ISourceToggleProps<T>) {
+  const label = labels[value]
+  const next = sources[(sources.indexOf(value) + 1) % sources.length]
 
   return (
-    <Tooltip title={`Source : ${label} (passer à ${sources[next].label})`}>
+    <Tooltip title={`Source : ${label} (passer à ${labels[next]})`}>
       <IconButton
         size="small"
         aria-label={`Source ${label}`}
@@ -30,7 +33,7 @@ const SourceToggle = memo(({ value, onChange }: ISourceToggleProps) => {
       </IconButton>
     </Tooltip>
   )
-})
+}
 
-SourceToggle.displayName = 'SourceToggle'
+const SourceToggle = memo(Toggle) as typeof Toggle
 export { SourceToggle }

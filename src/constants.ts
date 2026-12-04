@@ -1,5 +1,5 @@
 import { IMovie } from '@fethcat/shared/types'
-import { IFilters, ISource } from './types.js'
+import { IFilters, IRatingSource, ISource } from './types.js'
 
 export const currentYear = new Date().getFullYear()
 export const defaultRating = [0, 10]
@@ -28,9 +28,10 @@ export const defaultUnfound = false
 export const defaultHideWatchedWithin = '0'
 export const defaultWatchedBy = []
 
-export const ratingFields: Record<ISource, string> = {
+export const ratingFields: Record<IRatingSource, string> = {
   senscritique: 'senscritique.rating',
   tmdb: 'tmdb.ratings.tmdb.value',
+  letterboxd: 'letterboxd.value',
 }
 
 export const staleTime = 1000 * 60 * 60
