@@ -6,3 +6,5 @@ export interface IUser {
   watched: Record<string, string>
   senscritique?: string[]
 }
+
+export type Watcher = { name: string; accounts: string[] }
