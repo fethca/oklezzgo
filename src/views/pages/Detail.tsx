@@ -53,6 +53,7 @@ const ratingUrls: Record<string, string> = {
   tmdb: 'https://www.themoviedb.org/movie/',
   imdb: 'https://www.imdb.com/title/',
   metacritic: 'https://www.metacritic.com/search/',
+  trakt: 'https://trakt.tv/search/tmdb/',
 }
 
 const resolveUrl = (key: string, tmdb?: ITmdb): string => {
@@ -60,6 +61,7 @@ const resolveUrl = (key: string, tmdb?: ITmdb): string => {
   let url = baseUrl + tmdb?.title
   if (key === 'imdb') url = baseUrl + tmdb?.imdbId
   if (key === 'tmdb') url = baseUrl + tmdb?.tmdbId
+  if (key === 'trakt') url = `${baseUrl}${tmdb?.tmdbId}?id_type=movie`
   return url
 }
 
