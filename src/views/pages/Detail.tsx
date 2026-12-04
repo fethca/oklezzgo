@@ -244,6 +244,14 @@ const Detail = memo(
                         <img className="logo" src={`/assets/${key}.svg`}></img> {rating.value}
                       </span>
                     ))}
+                  {movie.letterboxd?.value && (
+                    <span
+                      className="rating"
+                      onClick={() => openTab(`https://letterboxd.com/film/${movie.letterboxd?.slug}/`)}
+                    >
+                      <img className="logo" src="/assets/letterboxd.svg"></img> {movie.letterboxd.value / 2}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>

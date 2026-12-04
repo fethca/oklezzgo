@@ -25,7 +25,15 @@ import {
   searchDirectors,
   searchPolls,
 } from '../../services/movies.js'
-import { IFilterOption, IFilters, ISource, isFilterOptions } from '../../types.js'
+import {
+  IFilterOption,
+  IFilters,
+  IRatingSource,
+  ISource,
+  isFilterOptions,
+  ratingSourceSchema,
+  sourceSchema,
+} from '../../types.js'
 import { convertToHours, formatOptions } from '../../utils.js'
 import { AutoCompleteLabelChip } from './AutocompleteLabelChip.js'
 import { BasicSelect } from './BasicSelect.js'
@@ -178,7 +186,7 @@ const Filters = memo(({ filters, setFilters, moviesSelected, setMoviesSelected }
     setFilters(defaultFilters)
   }, [setFilters])
 
-  const changeRatingSource = (ratingSource: ISource) => {
+  const changeRatingSource = (ratingSource: IRatingSource) => {
     const isRatingSort = filters.sortValue === ratingFields[filters.ratingSource]
     const sortValue = isRatingSort ? ratingFields[ratingSource] : filters.sortValue
     setFilters({ ...filters, ratingSource, sortValue })
@@ -240,7 +248,13 @@ const Filters = memo(({ filters, setFilters, moviesSelected, setMoviesSelected }
             filters={filters}
             setFilters={setFilters}
             filterValues={filters.rating}
-            action={<SourceToggle value={filters.ratingSource} onChange={changeRatingSource} />}
+            action={
+              <SourceToggle
+                value={filters.ratingSource}
+                sources={ratingSourceSchema.options}
+                onChange={changeRatingSource}
+              />
+            }
           ></RangeSlider>
           <RangeSlider
             label="Année"
@@ -305,7 +319,9 @@ const Filters = memo(({ filters, setFilters, moviesSelected, setMoviesSelected }
             setFilters={setFilters}
             label="Genres"
             values={filters.genres}
-            action={<SourceToggle value={filters.genresSource} onChange={changeGenresSource} />}
+            action={
+              <SourceToggle value={filters.genresSource} sources={sourceSchema.options} onChange={changeGenresSource} />
+            }
           ></MultiSelectLabelsChip>
           <BasicSelect
             label="Tri"
