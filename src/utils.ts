@@ -1,5 +1,5 @@
 import { IMovie, ITmdb, tmdbSchemaFormat } from '@fethcat/shared/types'
-import { IFilterOption } from './types.js'
+import { IFilterOption, IRatingSource } from './types.js'
 
 export function convertToHours(value: number, separator = ':', trail = '') {
   const date: Date = new Date()
@@ -30,4 +30,13 @@ function formatDate(date: string | null) {
 export function formatPosterSC(url?: string) {
   if (!url) return ''
   return url.replace(/\/0\//, '/300/')
+}
+
+export function getRating(movie: IMovie, source: IRatingSource) {
+  const ratings = {
+    senscritique: movie.senscritique.rating,
+    tmdb: movie.tmdb?.ratings.tmdb?.value,
+    letterboxd: movie.letterboxd?.value,
+  }
+  return ratings[source] || 0
 }

@@ -2,7 +2,8 @@ import { IMovie } from '@fethcat/shared/types'
 import { AddCircle, ArrowRight } from '@mui/icons-material'
 import { IconProps } from '@mui/material'
 import { ReactElement, memo, useMemo } from 'react'
-import { formatPosterSC } from '../../utils.js'
+import { IRatingSource } from '../../types.js'
+import { formatPosterSC, getRating } from '../../utils.js'
 import { CardFooter } from '../components/CardFooter.js'
 import { CardSmall } from '../components/CardSmall.js'
 
@@ -24,12 +25,13 @@ function formatLink(id: string) {
 type IMovieProps = {
   movie: IMovie
   image: string
+  ratingSource: IRatingSource
   openDialog: (movie: IMovie) => () => void
   select: (value: IMovie) => void
   SecondIcon?: ReactElement<IconProps>
 }
 
-const Movie = memo(({ movie, image, openDialog, select, SecondIcon }: IMovieProps): JSX.Element => {
+const Movie = memo(({ movie, image, ratingSource, openDialog, select, SecondIcon }: IMovieProps): JSX.Element => {
   const cover = useMemo(() => {
     return getImage(movie, image)
   }, [movie, image])
@@ -44,7 +46,7 @@ const Movie = memo(({ movie, image, openDialog, select, SecondIcon }: IMovieProp
         labelAction={openDialog(movie)}
         Icon={<ArrowRight sx={{ fontSize: 100 }} />}
         iconAction={() => window.open(formatLink(movie.senscritique.title), `_self`)}
-        OverlayFooter={<CardFooter rating={movie.senscritique.rating || 0} />}
+        OverlayFooter={<CardFooter rating={getRating(movie, ratingSource)} />}
         SecondIcon={SecondIcon || <AddCircle />}
         secondIconAction={() => select(movie)}
       ></CardSmall>
