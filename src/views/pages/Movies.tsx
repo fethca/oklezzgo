@@ -120,6 +120,7 @@ const Movies = memo(({ filters, setFilters, moviesSelected, setMoviesSelected }:
                 key={movie.id}
                 movie={movie}
                 image={filters.image || 'tmdb'}
+                ratingSource={filters.ratingSource}
                 openDialog={openDialog}
                 select={select}
                 SecondIcon={<Cancel />}
@@ -189,6 +190,7 @@ const Container = memo(
               key={movie.id}
               movie={movie}
               image={filters.image || 'tmdb'}
+              ratingSource={filters.ratingSource}
               openDialog={openDialog}
               select={select}
               SecondIcon={selection.some((selected) => selected.id === movie.id) ? <Cancel /> : undefined}
