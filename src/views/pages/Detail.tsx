@@ -238,12 +238,6 @@ const Detail = memo(
                   >
                     <img className="logo" src="/assets/senscritique.svg"></img> {movie.senscritique.rating}
                   </span>
-                  {movie.tmdb &&
-                    Object.entries(movie.tmdb.ratings).map(([key, rating]) => (
-                      <span key={key} className="rating" onClick={() => openTab(resolveUrl(key, movie.tmdb))}>
-                        <img className="logo" src={`/assets/${key}.svg`}></img> {rating.value}
-                      </span>
-                    ))}
                   {movie.letterboxd?.value && (
                     <span
                       className="rating"
@@ -252,6 +246,12 @@ const Detail = memo(
                       <img className="logo" src="/assets/letterboxd.svg"></img> {movie.letterboxd.value / 2}
                     </span>
                   )}
+                  {movie.tmdb &&
+                    Object.entries(movie.tmdb.ratings).map(([key, rating]) => (
+                      <span key={key} className="rating" onClick={() => openTab(resolveUrl(key, movie.tmdb))}>
+                        <img className="logo" src={`/assets/${key}.svg`}></img> {rating.value}
+                      </span>
+                    ))}
                 </div>
               </div>
             </div>
