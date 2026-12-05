@@ -6,9 +6,15 @@ import { KeyboardEvent, memo, useState } from 'react'
 import { useSession } from '../../contexts/SessionContext.js'
 import { markWatched, unmarkWatched } from '../../services/session.js'
 
+const formatSCCollection = (username: string) => {
+  return `https://www.senscritique.com/${username}/collection?universe=1`
+}
+
 const WatchedField = memo(({ id }: { id: number }): JSX.Element => {
   const { watched } = useSession()
-  const saved = watched[id] ? dayjs(watched[id]).format('YYYY-MM-DD') : ''
+  const watch = watched[id]
+  const saved = watch?.date ? dayjs(watch.date).format('YYYY-MM-DD') : ''
+  const owned = watch && !watch.by
   const [draft, setDraft] = useState<string>()
   const queryClient = useQueryClient()
 
@@ -33,7 +39,17 @@ const WatchedField = memo(({ id }: { id: number }): JSX.Element => {
 
   return (
     <div className="watched">
-      <h4>Vu</h4>
+      <h4>
+        Vu
+        {watch?.by && (
+          <span className="watched__by">
+            {' par '}
+            <a href={formatSCCollection(watch.by)} target="_blank" rel="noreferrer">
+              <b>{watch.by}</b>
+            </a>
+          </span>
+        )}
+      </h4>
       <div className="watched__fields">
         <TextField
           type="date"
@@ -44,7 +60,7 @@ const WatchedField = memo(({ id }: { id: number }): JSX.Element => {
           onKeyDown={saveOnEnter}
           disabled={isPending}
         />
-        {saved ? (
+        {owned ? (
           <IconButton onClick={() => mutate(null)} disabled={isPending} title="Retirer des films vus">
             <Clear />
           </IconButton>

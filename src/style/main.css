@@ -429,6 +429,14 @@ svg .cls-4 {
   margin-top: 8px;
 }
 
+.watched__by {
+  font-weight: normal;
+}
+
+.watched__by a {
+  color: inherit;
+}
+
 .watched__fields {
   display: flex;
   align-items: center;
