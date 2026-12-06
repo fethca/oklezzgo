@@ -1,6 +1,7 @@
 import { FormControl, InputLabel, ListItemText, MenuItem, Select, SelectChangeEvent } from '@mui/material'
 import { useQuery } from '@tanstack/react-query'
 import { Dispatch, SetStateAction, memo } from 'react'
+import { defaultWatched } from '../../constants.js'
 import { getWatchers } from '../../services/session.js'
 import { IFilters } from '../../types.js'
 
@@ -40,7 +41,7 @@ const WatchersSelect = memo(({ filters, setFilters }: WatchersSelectProps): JSX.
 
   return (
     <div className="filter">
-      <FormControl sx={{ minWidth: 150 }} disabled={filters.hideWatchedWithin === '0'}>
+      <FormControl sx={{ minWidth: 150 }} disabled={filters.watched === defaultWatched}>
         <InputLabel shrink>Vu par</InputLabel>
         <Select
           multiple

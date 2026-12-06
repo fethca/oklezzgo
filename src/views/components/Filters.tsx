@@ -11,7 +11,7 @@ import {
 } from '@mui/material'
 import { useQuery } from '@tanstack/react-query'
 import { ChangeEvent, Dispatch, SetStateAction, SyntheticEvent, memo, useCallback, useEffect, useState } from 'react'
-import { currentYear, defaultFilters, ratingFields, staleTime } from '../../constants.js'
+import { currentYear, defaultFilters, defaultWatched, ratingFields, staleTime } from '../../constants.js'
 import {
   getActors,
   getCategories,
@@ -41,6 +41,26 @@ import { MultiSelectLabelsChip } from './MultiSelectLabelChip.js'
 import { RangeSlider } from './RangeSlider.js'
 import { SourceToggle } from './SourceToggle.js'
 import { WatchersSelect } from './WatchersSelect.js'
+
+const watchedYears = [1, 2, 3, 4, 5, 10]
+const years = (count: number) => (count > 1 ? `${count} ans` : `${count} an`)
+const hideItem = (count: number) => ({
+  label: years(count),
+  value: `hide:${count * 365}`,
+  group: 'Masquer',
+})
+const beforeItem = (count: number) => ({
+  label: `+${years(count)}`,
+  value: `before:${count * 365}`,
+  group: 'Revoir',
+})
+
+const watchedItems = [
+  { label: 'Afficher', value: defaultWatched },
+  ...watchedYears.map(hideItem),
+  { label: 'Tous', value: 'hide:all', group: 'Masquer' },
+  ...watchedYears.map(beforeItem),
+]
 
 type IFiltersProps = {
   filters: IFilters
@@ -362,18 +382,9 @@ const Filters = memo(({ filters, setFilters, moviesSelected, setMoviesSelected }
           ></BasicSelect>
           <BasicSelect
             label="Déjà vus"
-            name="hideWatchedWithin"
-            value={filters.hideWatchedWithin}
-            items={[
-              { label: 'Afficher', value: '0' },
-              { label: 'Masquer 1 an', value: '365' },
-              { label: 'Masquer 2 ans', value: '730' },
-              { label: 'Masquer 3 ans', value: '1095' },
-              { label: 'Masquer 4 ans', value: '1460' },
-              { label: 'Masquer 5 ans', value: '1825' },
-              { label: 'Masquer 10 ans', value: '3650' },
-              { label: 'Masquer tous', value: 'all' },
-            ]}
+            name="watched"
+            value={filters.watched}
+            items={watchedItems}
             filters={filters}
             setFilters={setFilters}
           ></BasicSelect>
