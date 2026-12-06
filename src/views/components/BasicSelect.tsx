@@ -1,11 +1,11 @@
-import { Box, FormControl, InputLabel, MenuItem, Select, SelectChangeEvent } from '@mui/material'
+import { Box, FormControl, InputLabel, ListSubheader, MenuItem, Select, SelectChangeEvent } from '@mui/material'
 import { Dispatch, SetStateAction, memo } from 'react'
 import { IFilters } from '../../types.js'
 
 interface ISelectProps {
   label: string
-  name: 'sortValue' | 'sortOrder' | 'image' | 'hideWatchedWithin'
-  items: { value: string; label: string }[]
+  name: 'sortValue' | 'sortOrder' | 'image' | 'watched'
+  items: { value: string; label: string; group?: string }[]
   filters: IFilters
   setFilters: Dispatch<SetStateAction<IFilters>>
   value: string
@@ -20,17 +20,23 @@ const BasicSelect = memo(({ label, name, items, filters, setFilters, value, rese
     setFilters(newFilters)
   }
 
+  const options = items.flatMap((item, index) => {
+    const option = (
+      <MenuItem key={item.value} value={item.value}>
+        {item.label}
+      </MenuItem>
+    )
+    const isFirst = item.group && item.group !== items[index - 1]?.group
+    return isFirst ? [<ListSubheader key={item.group}>{item.group}</ListSubheader>, option] : [option]
+  })
+
   return (
     <div className="filter">
       <Box sx={{ minWidth: 100 }}>
         <FormControl fullWidth>
           <InputLabel>{label}</InputLabel>
           <Select value={value} label={label} onChange={handleChange} inputProps={{ id: `select-${name}` }}>
-            {items.map((item) => (
-              <MenuItem key={item.value} value={item.value}>
-                {item.label}
-              </MenuItem>
-            ))}
+            {options}
             {resetOption && (
               <MenuItem value="" style={{ color: 'transparent' }}>
                 None

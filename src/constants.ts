@@ -25,7 +25,7 @@ export const defaultImage = 'tmdb'
 export const defaultSource: ISource = 'senscritique'
 export const defaultReleased = true
 export const defaultUnfound = false
-export const defaultHideWatchedWithin = '0'
+export const defaultWatched = 'any'
 export const defaultWatchedBy = []
 
 export const ratingFields: Record<IRatingSource, string> = {
@@ -47,7 +47,6 @@ export const defaultFilters: IFilters = {
   duration: defaultDuration,
   genres: defaultGenres,
   genresSource: defaultSource,
-  hideWatchedWithin: defaultHideWatchedWithin,
   image: defaultImage,
   popularity: defaultPopularity,
   rating: defaultRating,
@@ -56,6 +55,7 @@ export const defaultFilters: IFilters = {
   sortOrder: defaultSortOrder,
   sortValue: defaultSortValue,
   unfound: defaultUnfound,
+  watched: defaultWatched,
   watchedBy: defaultWatchedBy,
 }
 
