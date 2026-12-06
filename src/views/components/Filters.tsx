@@ -45,12 +45,12 @@ import { WatchersSelect } from './WatchersSelect.js'
 const watchedYears = [1, 2, 3, 4, 5, 10]
 const years = (count: number) => (count > 1 ? `${count} ans` : `${count} an`)
 const hideItem = (count: number) => ({
-  label: `Masquer ${years(count)}`,
+  label: years(count),
   value: `hide:${count * 365}`,
   group: 'Masquer',
 })
 const beforeItem = (count: number) => ({
-  label: `Vus il y a +${years(count)}`,
+  label: `+${years(count)}`,
   value: `before:${count * 365}`,
   group: 'Revoir',
 })
@@ -58,7 +58,7 @@ const beforeItem = (count: number) => ({
 const watchedItems = [
   { label: 'Afficher', value: defaultWatched },
   ...watchedYears.map(hideItem),
-  { label: 'Masquer tous', value: 'hide:all', group: 'Masquer' },
+  { label: 'Tous', value: 'hide:all', group: 'Masquer' },
   ...watchedYears.map(beforeItem),
 ]
 

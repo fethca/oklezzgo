@@ -30,12 +30,23 @@ const BasicSelect = memo(({ label, name, items, filters, setFilters, value, rese
     return isFirst ? [<ListSubheader key={item.group}>{item.group}</ListSubheader>, option] : [option]
   })
 
+  const selected = (value: string) => {
+    const item = items.find((item) => item.value === value)
+    return item?.group ? `${item.group} ${item.label.toLowerCase()}` : item?.label
+  }
+
   return (
     <div className="filter">
       <Box sx={{ minWidth: 100 }}>
         <FormControl fullWidth>
           <InputLabel>{label}</InputLabel>
-          <Select value={value} label={label} onChange={handleChange} inputProps={{ id: `select-${name}` }}>
+          <Select
+            value={value}
+            label={label}
+            onChange={handleChange}
+            renderValue={selected}
+            inputProps={{ id: `select-${name}` }}
+          >
             {options}
             {resetOption && (
               <MenuItem value="" style={{ color: 'transparent' }}>
